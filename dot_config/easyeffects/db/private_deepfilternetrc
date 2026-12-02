@@ -1,2 +1,4 @@
 [sie][DeepFilterNet#0]
-postFilterBeta=0.019999999552965164
+attenuationLimit=60
+minProcessingThreshold=0
+postFilterBeta=0.03999999910593033

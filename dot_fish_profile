@@ -1,11 +1,23 @@
 alias gpl "git stash && git pull && git stash pop"
 alias gps "git push"
 alias gs "git status"
-alias p bun
+alias b bun
+alias p pnpm
+
+# Android emulator: force xcb (Qt) since emulator's Qt has no Wayland plugin.
+# GLX->nvidia: with GLX on Mesa, Xwayland clients fall back to llvmpipe (software
+# rendering); this keeps the emulator on a real GPU.
+alias emulator "env QT_QPA_PLATFORM=xcb __GLX_VENDOR_LIBRARY_NAME=nvidia emulator -no-metrics"
 
 set -Ux MOZ_ENABLE_WAYLAND 1
 
-proto activate fish | source
+# Secrets (tokens) live outside chezmoi in a file that is never committed.
+if test -f ~/.config/fish/private.fish
+    source ~/.config/fish/private.fish
+end
+
+set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH /usr/bin/chromium
+set PLAYWRIGHT_FIREFOX_EXECUTABLE_PATH /usr/bin/zen-browser
 
 function yy
     set tmp (mktemp -t "yazi-cwd.XXXXXX")

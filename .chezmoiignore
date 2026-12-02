@@ -1,0 +1,3 @@
+# Local-only files that must never be managed, even if a parent dir is added later.
+.config/fish/private.fish
+.config/chezmoi/

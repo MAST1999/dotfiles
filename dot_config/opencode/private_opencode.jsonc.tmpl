@@ -1,0 +1,133 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "compaction": {
+    "auto": true,
+    "buffer": 550000
+  },
+  "experimental": {
+    "artifacts": true,
+    "codemode_agents": true,
+    "codemode_vm": true,
+    "full_codemode": true
+  },
+  "agents": {
+    "explore": {
+      "model": "zai-coding-plan/glm-5.3-flash#low"
+    },
+    "general": {
+      "model": "zai-coding-plan/glm-5.3-flash#max"
+    },
+    "title": {
+      "model": "zai-coding-plan/glm-5.3-flash#low"
+    },
+    "summary": {
+      "model": "zai-coding-plan/glm-5.3-flash#low"
+    }
+  },
+  "mcp": {
+    "servers": {
+      "web-reader": {
+        "headers": {
+          "Authorization": "{{ .web_mcp_authorization }}"
+        },
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/web_reader/mcp"
+      },
+      "web-search-prime": {
+        "headers": {
+          "Authorization": "{{ .web_mcp_authorization }}"
+        },
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/web_search_prime/mcp"
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "@playwright/mcp@latest",
+          "--executable-path",
+          "/usr/bin/chromium",
+          "--user-data-dir",
+          "/tmp/opencode/pw-chromium-profile"
+        ],
+        "timeout": {
+          "startup": 60000
+        }
+      },
+      "kdbx": {
+        "type": "local",
+        "command": [
+          "kdbx",
+          "mcp"
+        ]
+      },
+      "rea": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "rea-agents@6.8.0",
+          "mcp"
+        ],
+        "environment": {
+          "HOPPER_LAUNCHER_PATH": "/usr/bin/hopper",
+          "GHIDRA_INSTALL_DIR": "/opt/ghidra"
+        },
+        "disabled": false
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/mast/.local/bin/browse",
+          "mcp"
+        ],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        },
+        "cwd": "/home/mast",
+        "pool": true
+      },
+      "telegram": {
+        "type": "local",
+        "command": [
+          "uv",
+          "--directory",
+          "/home/mast/tools/telegram-mcp",
+          "run",
+          "main.py"
+        ]
+      },
+      "argent": {
+        "type": "local",
+        "command": [
+          "argent",
+          "mcp"
+        ],
+        "environment": {
+          "ANDROID_HOME": "/opt/android-sdk",
+          "ARGENT_EMULATOR_GPU_MODE": "host",
+          "QT_QPA_PLATFORM": "xcb",
+          "__GLX_VENDOR_LIBRARY_NAME": "nvidia"
+        }
+      },
+      "graphtic": {
+        "type": "local",
+        "command": [
+          "graphtic",
+          "mcp"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "/home/mast/.config/opencode/plugins/kdbx-guard",
+    {
+      "package": "/home/mast/workspace/opencode/voicebox-announce",
+      "options": {
+        "mode": "auto",
+        "summarizer": "zai-coding-plan/glm-5.3-flash#low"
+      }
+    },
+    "/home/mast/workspace/opencode/zai-usage",
+    {"options":{"graphticBinary":"/home/mast/workspace/graphtic/graphtic-install/bin/graphtic"},"package":"/home/mast/workspace/graphtic/graphtic-install/share/graphtic/plugin"}
+  ]
+}

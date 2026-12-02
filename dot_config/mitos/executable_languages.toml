@@ -1,0 +1,329 @@
+[language-server.codebook-ls]
+command = "codebook-lsp"
+args = ["serve"]
+
+# Example use in markdown:
+[[language]]
+name = "markdown"
+language-servers = ["marksman", "markdown-oxide", "rumdl", "codebook"]
+
+[language-server.harper-ls]
+command = "harper-ls"
+args = ["--stdio"]
+
+[language-server.harper-ls.config.harper-ls]
+diagnosticSeverity = "warning"
+
+[language-server.sql-language-server]
+command = "sql-language-server"
+args = ["up", "--method", "stdio"]
+
+[language-server.tailwindcss-ls.config.tailwindCSS]
+classFunctions = ["cva", "cn", "tw", "clsx"]
+
+[[language]]
+name = "sql"
+language-servers = ["sql-language-server"]
+formatter = { command = "sqlformat", args = [
+  "--reindent",
+  "--indent_width",
+  "2",
+  "--keywords",
+  "upper",
+  "--identifiers",
+  "lower",
+  "-",
+] }
+auto-format = true
+
+[language-server.eslint]
+args = ["--stdio"]
+command = "vscode-eslint-language-server"
+
+[language-server.eslint.config]
+format = false
+# nodePath = "/home/mast/.bun/bin/eslint"
+nodePath = ""
+onIgnoredFiles = "off"
+quiet = false
+rulesCustomizations = []
+run = "onType"
+validate = "on"
+problems = { shortenToSingleLine = false }
+
+[language-server.eslint.config.codeAction]
+[language-server.eslint.config.codeAction.disableRuleComment]
+enable = true
+location = "separateLine"
+
+[language-server.eslint.config.codeAction.showDocumentation]
+enable = true
+
+[language-server.eslint.config.codeActionOnSave]
+enable = true
+mode = "all"
+
+[language-server.eslint.config.workingDirectory]
+mode = "location"
+
+[language-server.eslint.config.experimental]
+useFlatConfig = false
+
+# nodePath = "/home/mast/.bun/bin/eslint"
+# onIgnoredFiles = "off"
+# quiet = false
+# rulesCustomizations = []
+# run = "onType"
+# useESLintClass = false
+# experimental = { useFlatConfig = false }
+# validate = "on"
+# codeAction = { disableRuleComment = { enable = true, location = "separateLine" }, showDocumentation = { enable = true }, applyOnSave = { enable = true, types = {} } }
+# codeActionOnSave = { mode = "all" }
+# problems = { shortenToSingleLine = false }
+# workingDirectory = { mode = "auto" }
+# bin = "eslint"
+
+# codeActions = { enable = true, applyOnSave = { enable = true, types = {} }, disableRuleComment = { enable = true, location = "separateLine" } } # diagnostics = { enable = true, reportUnusedDisableDirectives = false, runOn = "type" }
+
+[language-server.typescript-language-server.config.typescript.inlayHints]
+includeInlayEnumMemberValueHints = true
+includeInlayFunctionLikeReturnTypeHints = true
+includeInlayFunctionParameterTypeHints = true
+includeInlayParameterNameHints = "all"
+includeInlayParameterNameHintsWhenArgumentMatchesName = true
+includeInlayPropertyDeclarationTypeHints = true
+includeInlayVariableTypeHints = true
+
+[language-server.typescript-language-server.config.javascript.inlayHints]
+includeInlayEnumMemberValueHints = true
+includeInlayFunctionLikeReturnTypeHints = true
+includeInlayFunctionParameterTypeHints = true
+includeInlayParameterNameHints = "all"
+includeInlayParameterNameHintsWhenArgumentMatchesName = true
+includeInlayPropertyDeclarationTypeHints = true
+includeInlayVariableTypeHints = true
+
+[[language]]
+name = "typescript"
+auto-format = true
+formatter = { command = "prettier", args = [
+  "--parser",
+  "typescript",
+  "--config ./.prettierrc",
+  "--ignore-path ./.prettierignore",
+] }
+language-servers = [
+  "typescript-language-server",
+  # "harper-ls",
+  "codebook-ls",
+]
+
+[[language]]
+name = "javascript"
+auto-format = true
+formatter = { command = "prettier", args = [
+  "--parser",
+  "typescript",
+  "--config ./.prettierrc",
+  "--ignore-path ./.prettierignore",
+] }
+language-servers = [
+  "typescript-language-server",
+  # "harper-ls",
+  "codebook-ls",
+]
+
+[[language]]
+name = "tsx"
+auto-format = true
+formatter = { command = "prettier", args = [
+  "--parser",
+  "typescript",
+  "--config ./.prettierrc",
+  "--ignore-path ./.prettierignore",
+] }
+language-servers = [
+  "typescript-language-server",
+  # "harper-ls",
+  "codebook-ls",
+]
+
+[[language]]
+name = "jsx"
+auto-format = true
+formatter = { command = "prettier", args = [
+  "--parser",
+  "typescript",
+  "--config ./.prettierrc",
+  "--ignore-path ./.prettierignore",
+] }
+language-servers = [
+  "typescript-language-server",
+  # "harper-ls",
+  "codebook-ls",
+]
+# language-servers = [{ name = "eslint" , except-features = [ "format" ] }, "typescript-language-server", "tailwindcss-ls"]
+
+[[language]]
+name = "html"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "html"] }
+language-servers = [
+  "superhtml",
+  "vscode-html-language-server",
+  "tailwindcss-ls",
+  # "harper-ls",
+  "codebook-ls",
+]
+file-types = ["razor"]
+
+[[language]]
+name = "css"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "css"] }
+language-servers = [
+  "vscode-css-language-server",
+  "tailwindcss-ls",
+  # "harper-ls",
+  "codebook-ls",
+]
+
+[[language]]
+name = "scss"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "scss"] }
+
+[[language]]
+name = "svelte"
+language-servers = ["svelteserver", "tailwindcss-ls"]
+
+[[language]]
+name = "toml"
+formatter = { command = "taplo", args = ["fmt", "-"] }
+auto-format = true
+
+[language-server.rust-analyzer.config.check]
+command = "clippy"
+
+[[language]]
+name = "toml"
+formatter = { command = "taplo", args = ["fmt", "-"] }
+
+[language-server.godot]
+command = "nc"
+args = ["127.0.0.1", "6005"]
+
+[[language]]
+name = "gdscript"
+language-servers = ["godot"]
+
+[[language]]
+name = "typst"
+formatter = { command = "typstyle" }
+
+[language-server.tinymist]
+command = "tinymist"
+
+
+[[language]]
+name = "typst"
+language-servers = ["tinymist"]
+
+
+[[language]]
+name = "verilog"
+formatter = { command = "verible-verilog-format", args = ["-"] }
+
+[[language]]
+name = "slint"
+formatter = { command = "slint-lsp", args = ["format", "/dev/stdin"] }
+auto-format = true
+
+# JS/TS DAP debugger backed by vscode-js-debug. The prebuilt
+# js-debug-dap-v*.*.*.tar.gz from https://github.com/microsoft/vscode-js-debug/releases
+# was extracted to ~/lib/js-debug/. Helix's default languages.toml ships this
+# block without command/args (path varies per machine); we supply them here.
+
+[[language]]
+name = "javascript"
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+port-arg = "{} 127.0.0.1"
+command = "node"
+args = ["/home/mast/lib/js-debug/js-debug/src/dapDebugServer.js"]
+quirks = { absolute-paths = true }
+
+[[language.debugger.templates]]
+name = "source"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "index.js" }]
+args = { program = "{0}", skipFiles = ["<node_internals>/**"] }
+
+[[language]]
+name = "typescript"
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+port-arg = "{} 127.0.0.1"
+command = "node"
+args = ["/home/mast/lib/js-debug/js-debug/src/dapDebugServer.js"]
+quirks = { absolute-paths = true }
+
+[[language.debugger.templates]]
+name = "source"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "index.ts" }]
+args = { program = "{0}", skipFiles = ["<node_internals>/**"] }
+
+# tsx/jsx: same js-debug-dap adapter, `pwa-chrome` launch type.
+# "browser launch" requires your dev server (vite/next/bun) already running.
+# "browser attach" requires Chrome started with --remote-debugging-port=9222.
+
+[[language]]
+name = "tsx"
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+port-arg = "{} 127.0.0.1"
+command = "node"
+args = ["/home/mast/lib/js-debug/js-debug/src/dapDebugServer.js"]
+quirks = { absolute-paths = true }
+
+[[language.debugger.templates]]
+name = "browser launch"
+request = "launch"
+completion = [{ name = "url", default = "http://localhost:5173" }]
+args = { type = "pwa-chrome", url = "{0}" }
+
+[[language.debugger.templates]]
+name = "browser attach"
+request = "attach"
+completion = [{ name = "url", default = "http://localhost:5173" }]
+args = { type = "pwa-chrome", url = "{0}" }
+
+[[language]]
+name = "jsx"
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+port-arg = "{} 127.0.0.1"
+command = "node"
+args = ["/home/mast/lib/js-debug/js-debug/src/dapDebugServer.js"]
+quirks = { absolute-paths = true }
+
+[[language.debugger.templates]]
+name = "browser launch"
+request = "launch"
+completion = [{ name = "url", default = "http://localhost:5173" }]
+args = { type = "pwa-chrome", url = "{0}" }
+
+[[language.debugger.templates]]
+name = "browser attach"
+request = "attach"
+completion = [{ name = "url", default = "http://localhost:5173" }]
+args = { type = "pwa-chrome", url = "{0}" }
